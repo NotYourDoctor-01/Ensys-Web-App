@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Enrollment System</title>
+</head>
+
+<body>
+    <div>
+        <div>
+            <h1>Student</h1>
+        </div>
+        <div>
+            <form th:action="@{/student/save}" th:object="${student}" method="post">
+                <label>Name: </label>
+                <input type="text" th:field="*{name}" placeholder="Juan D. Cruz" /><br>
+                <label>Birthdate: </label>
+                <input type="text" th:field="*{birthday}" placeholder="MM-DD-YYYY" /><br>
+                <label>Email: </label>
+                <input type="email" th:field="*{email}" placeholder="example@gmail.com" /><br>
+                <label>Course: </label>
+                <select th:field="*{course}">
+                    <option value="BSCS">Bachelor of Science in Computer Science</option>
+                    <option value="BSDSA">Bachelor of Science in Data Science and Analytics</option>
+                    <option value="BSIT">Bachelor of Science in Information Technology</option>
+                    <option value="BSIS">Bachelor of Science in Information Systems</option>
+                    <option value="MIT">Master in Information Technology</option>
+                </select><br>
+                <label>Year Level: </label>
+                <select th:field="*{yearLevel}">
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                </select><br>
+                <label>Semester: </label><br>
+                <label>1st Semester</label>
+                <input type="radio" value="1st Sem" name="sem" th:field="*{semester}" /><br>
+                <label>2nd Semester</label>
+                <input type="radio" value="2nd Sem" name="sem" th:field="*{semester}" /><br>
+                <label>Midyear</label>
+                <input type="radio" value="Midyear" name="sem" th:field="*{semester}" /><br>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

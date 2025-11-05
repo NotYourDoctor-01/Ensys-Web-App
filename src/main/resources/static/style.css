@@ -1,0 +1,58 @@
+.btn {
+    color: white;
+    border-radius: 5px;
+}
+
+#texts {
+    align-content: center;
+}
+
+body {
+    animation: epilepsy 1s infinite;
+}
+
+@keyframes epilepsy {
+    0% {
+        background-color: black;
+    }
+
+    10% {
+        background-color: aqua;
+    }
+
+    20% {
+        background-color: chartreuse;
+    }
+
+    30% {
+        background-color: gold;
+    }
+
+    40% {
+        background-color: turquoise;
+    }
+
+    50% {
+        background-color: #FF00BB;
+    }
+
+    60% {
+        background-color: #87F500;
+    }
+
+    70% {
+        background-color: #F40132;
+    }
+
+    80% {
+        background-color: #006AF5;
+    }
+
+    90% {
+        background-color: #F50056;
+    }
+
+    100% {
+        background-color: white;
+    }
+}

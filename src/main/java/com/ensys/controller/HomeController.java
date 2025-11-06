@@ -10,7 +10,17 @@ import com.ensys.model.Student;
 public class HomeController {
     @RequestMapping("/")
     public String index() {
-        return "index.html";
+        return "landing.html";
+    }
+
+    @RequestMapping("/fakeStudent")
+    public String student() {
+        return "fakeStudent.html";
+    }
+
+    @RequestMapping("/login")
+    public String login() {
+        return "login.html";
     }
 
     @RequestMapping("/admin")
@@ -18,4 +28,34 @@ public class HomeController {
         return "admin.html";
     }
 
+    @RequestMapping("/payment")
+    public String payment() {
+        return "payment.html";
+    }
+
+    @RequestMapping("/cash")
+    public String cash() {
+        return "cash.html";
+    }
+
+    @RequestMapping("/inst")
+    public String inst() {
+        return "inst.html";
+    }
+
+    @RequestMapping("payInst")
+    public String payInst() {
+        return "paid.html";
+    }
+
+    @RequestMapping("payCash")
+    public String payCash() {
+        return "paid.html";
+    }
+
+    // @RequestMapping("/student/save")
+    // public String displaySubs() {
+
+    // return "/display.html";
+    // }
 }

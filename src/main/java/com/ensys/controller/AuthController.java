@@ -29,6 +29,7 @@ public class AuthController {
     public String studentCred(@ModelAttribute Student student) {
         studentRepo.save(student);
 
-        return "redirect:/student";
+        return "redirect:/display.html";
     }
+
 }

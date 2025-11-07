@@ -414,6 +414,22 @@ public class ProgramsData {
                 mit.put("22", Arrays.asList(
                                 "MIT 302 - Capstone in Information Technology 2"));
 
+                Map<String, List<String>> blis = new HashMap<>();
+
+                blis.put("11", Arrays.asList(
+                                "GEC 4 - Purposive Communication",
+                                "GEC 5 - Art Appreciation",
+                                "LIS 111 - Introduction to Library and Information Science",
+                                "LIS Spt 1 - School/Academic Librarianship",
+                                "LIS ICT 111 - Information Processing and Handling in Libraries and Information Centers",
+                                "LIS ICT 112 - Office Productivity",
+                                "PE 1 - Physical Activity Towards Health and Fitness 1 (Movement Patterns)",
+                                "NSTP 1 - CWTS/LTS/MS1"));
+
+                blis.put("12", Arrays.asList(
+                                "GEC 1 - Understanding the Self",
+                                ""));
+
                 return programs;
 
         }

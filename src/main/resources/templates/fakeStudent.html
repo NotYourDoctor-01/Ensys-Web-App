@@ -20,7 +20,7 @@
                 </div>
                 <div>
                     <label>Full Name</label>
-                    <input type="text" placeholder="Juan D. Cruz">
+                    <input type="text" th:field="*{name}" placeholder="Juan D. Cruz">
                 </div>
                 <div>
                     <label>Address: </label>
@@ -28,7 +28,7 @@
                 </div>
                 <div>
                     <label>Email Address: </label>
-                    <input type="email">
+                    <input type="email" th:field="*{email}">
                 </div>
                 <div>
                     <label>Dialect Spoken: </label>
@@ -36,7 +36,7 @@
                 </div>
                 <div>
                     <label>Birthdate: </label>
-                    <input type="text" placeholder="MM-DD-YYYY">
+                    <input th:field="*{birthdate}" type="text" placeholder="MM-DD-YYYY">
                 </div>
                 <div>
                     <label>Birth Orer: </label>
@@ -50,6 +50,14 @@
                         <option>7</option>
                         <option>8</option>
                     </select>
+                </div>
+                <div>
+                    <label>Father Name: </label>
+                    <input type="text">
+                </div>
+                <div>
+                    <label>Mother Name: </label>
+                    <input type="text">
                 </div>
                 <div>
                     <label>Gender Identity: </label>
@@ -136,8 +144,8 @@
                     </div>
                     <div>
                         <label>Inclusive Dates of Attendance</label><br>
-                        <label>From</label><input type="text"><br>
-                        <label>To</label><input type="text">
+                        <label>From: </label><input type="text"><br>
+                        <label>To: </label><input type="text">
                     </div>
                     <div>
                         <label>Degree/Units</label>
@@ -158,8 +166,8 @@
                     </div>
                     <div>
                         <label>Inclusive Dates of Attendance</label><br>
-                        <label>From</label><input type="text"><br>
-                        <label>To</label><input type="text">
+                        <label>From: </label><input type="text"><br>
+                        <label>To: </label><input type="text">
                     </div>
                     <div>
                         <label>Degree/Units</label>
@@ -180,8 +188,8 @@
                     </div>
                     <div>
                         <label>Inclusive Dates of Attendance</label><br>
-                        <label>From</label><input type="text"><br>
-                        <label>To</label><input type="text">
+                        <label>From: </label><input type="text"><br>
+                        <label>To: </label><input type="text">
                     </div>
                     <div>
                         <label>Degree/Units</label>
@@ -202,8 +210,8 @@
                     </div>
                     <div>
                         <label>Inclusive Dates of Attendance</label><br>
-                        <label>From</label><input type="text"><br>
-                        <label>To</label><input type="text">
+                        <label>From: </label><input type="text"><br>
+                        <label>To: </label><input type="text">
                     </div>
                     <div>
                         <label>Degree/Units</label>

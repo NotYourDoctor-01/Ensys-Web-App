@@ -1,14 +1,60 @@
-// package com.ensys.model;
+package com.ensys.model;
 
-// import java.util.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
-// public class Subjects {
-// public static List<String> getSubjects(String course, String yearLevel,
-// String semester){
-// List<String> subjects = new ArrayList<>();
+@Entity
+public class Subjects {
 
-// if(course.equalsIgnoreCase("BSCS")) {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-// }
-// }
-// }
+    private String course;
+    private int year;
+    private int semester;
+    private String name;
+
+    // getters and setters
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getCourse() {
+        return course;
+    }
+
+    public void setCourse(String course) {
+        this.course = course;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public void setYear(int year) {
+        this.year = year;
+    }
+
+    public int getSemester() {
+        return semester;
+    }
+
+    public void setSemester(int semester) {
+        this.semester = semester;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+}

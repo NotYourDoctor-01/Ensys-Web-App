@@ -6,12 +6,14 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.ensys.model.Student;
-import com.ensys.model.TestStudent;
+import com.ensys.model.Subjects;
 import com.ensys.repository.StudentRepo;
-import com.ensys.repository.TestStudentRepo;
+import com.ensys.repository.SubjectRepo;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+
+import java.util.List;
 
 @Controller
 public class AuthController {
@@ -19,17 +21,30 @@ public class AuthController {
     @Autowired
     private StudentRepo studentRepo;
 
+    @Autowired
+    private SubjectRepo subjectRepo;
+
     @GetMapping("student")
     public String showStudentForm(Model model) {
         model.addAttribute("student", new Student());
-        return "student";
+        return "fakeStudent";
     }
 
     @PostMapping("/student/save")
-    public String studentCred(@ModelAttribute Student student) {
+    public String studentCred(@ModelAttribute Student student, Model model) {
         studentRepo.save(student);
 
-        return "redirect:/display.html";
+        Student lastStudent = studentRepo.findTopByOrderByIdDesc();
+
+        int year = Integer.parseInt(lastStudent.getYearLevel());
+        int semester = Integer.parseInt(lastStudent.getSemester());
+
+        List<Subjects> subjects = subjectRepo.findByCourseAndYearAndSemester(lastStudent.getCourse(), year, semester);
+
+        model.addAttribute("student", lastStudent);
+        model.addAttribute("subjects", subjects);
+
+        return "display";
     }
 
 }

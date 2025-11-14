@@ -1,20 +1,156 @@
-#wrapper {
-    display: flex;
-    justify-content: center;
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-#content-wrapper {
+/* Page Background */
+body {
+    background: #f4f6fa;
+    min-height: 100vh;
     display: flex;
-    height: 150px;
     flex-direction: column;
-    justify-content: space-between;
+    position: relative;
+    overflow-x: hidden;
 }
 
-.contents {
-    display: flex;
-    justify-content: space-evenly;
+/* Decorative side shapes */
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    z-index: 0;
 }
 
-#title {
-    font-size: 70px;
+.shape.left-top {
+    width: 200px;
+    height: 200px;
+    background-color: #162d6f;
+    top: -50px;
+    left: -50px;
+}
+
+.shape.right-bottom {
+    width: 250px;
+    height: 250px;
+    background-color: #162d6f;
+    bottom: -60px;
+    right: -60px;
+}
+
+.shape.left-bottom {
+    width: 150px;
+    height: 150px;
+    background-color: #162d6f;
+    bottom: 100px;
+    left: -40px;
+}
+
+/* Fly-in animation */
+@keyframes flyIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-40px) scale(0.96);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(10px) scale(1.02);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Main Wrapper Box */
+#main-wrapper {
+    position: relative;
+    width: 380px;
+    background: white;
+    padding: 40px 30px;
+    margin: auto;
+    margin-top: 80px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    z-index: 1;
+
+    /* Apply animation */
+    animation: flyIn 0.9s ease-out forwards;
+}
+
+#main-wrapper img {
+    display: block;
+    margin: 0 auto;
+}
+
+#main-wrapper h1 {
+    margin-top: 15px;
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: #162d6f;
+}
+
+/* Login Button */
+#butt {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    background-color: #162d6f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#butt:hover {
+    background: #1a242f;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+#foot {
+    text-align: center;
+    padding: 20px 10px;
+    background: #e8ebf2;
+    margin-top: auto;
+    z-index: 1;
+    position: relative;
+}
+
+#foot p:first-child {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+#foot p:last-child {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    #main-wrapper {
+        width: 90%;
+        padding: 30px 20px;
+        margin-top: 60px;
+    }
+
+    #main-wrapper h1 {
+        font-size: 2rem;
+    }
+
+    #butt {
+        width: 100%;
+    }
+
+    .shape {
+        display: none;
+        /* hide side shapes on small screens */
+    }
 }

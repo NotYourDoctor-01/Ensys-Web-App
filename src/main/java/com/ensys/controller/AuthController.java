@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
 import java.util.List;
+import org.springframework.web.bind.annotation.RequestBody;
 
 @Controller
 public class AuthController {
@@ -24,10 +25,10 @@ public class AuthController {
     @Autowired
     private SubjectRepo subjectRepo;
 
-    @GetMapping("student")
+    @GetMapping("/student")
     public String showStudentForm(Model model) {
         model.addAttribute("student", new Student());
-        return "fakeStudent";
+        return "student";
     }
 
     @PostMapping("/student/save")
@@ -38,6 +39,10 @@ public class AuthController {
 
         int year = Integer.parseInt(lastStudent.getYearLevel());
         int semester = Integer.parseInt(lastStudent.getSemester());
+
+        System.out.println("DEBUG COURSE: " + lastStudent.getCourse());
+        System.out.println("DEBUG YEAR: " + lastStudent.getYearLevel());
+        System.out.println("DEBUG SEMESTER: " + lastStudent.getSemester());
 
         List<Subjects> subjects = subjectRepo.findByCourseAndYearAndSemester(lastStudent.getCourse(), year, semester);
 

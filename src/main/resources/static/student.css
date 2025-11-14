@@ -1,0 +1,194 @@
+/* personal-details.css */
+
+/* --- Body and page layout --- */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #f4f6fa;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #3a2d46;
+    padding-top: 40px;
+}
+
+/* --- Main form container --- */
+#main-form-container {
+    width: 90%;
+    max-width: 800px;
+    background: #ffffff;
+    border: 2px solid #b0bedf;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    padding: 40px 50px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* --- Headings --- */
+h1 {
+    text-align: center;
+    color: #162d6f;
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+h3 {
+    color: #162d6f;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    border-bottom: 1px solid #b0bedf;
+    padding-bottom: 5px;
+}
+
+/* --- Form groups --- */
+form>div {
+    margin-bottom: 15px;
+}
+
+/* --- Labels --- */
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+/* --- Inputs and selects --- */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+select:focus {
+    border-color: #162d6f;
+    box-shadow: 0 0 5px rgba(22, 45, 111, 0.4);
+    outline: none;
+}
+
+/* --- Checkboxes --- */
+input[type="checkbox"] {
+    margin-left: 5px;
+    transform: scale(1.1);
+}
+
+/* --- Submit button --- */
+button[type="submit"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #162d6f;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+button[type="submit"]:hover {
+    background-color: #0f1f4a;
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* --- GWA Section --- */
+.gwa-section {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.gwa-section>div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.gwa-section label {
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.gwa-section input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.gwa-section input:focus {
+    border-color: #162d6f;
+    box-shadow: 0 0 5px rgba(22, 45, 111, 0.4);
+    outline: none;
+}
+
+/* --- Form section containers --- */
+.section {
+    margin-top: 30px;
+}
+
+/* --- Fade-in animation --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsive layout --- */
+@media (max-width: 768px) {
+    #main-form-container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 1.7em;
+    }
+
+    h3 {
+        font-size: 1.1em;
+    }
+}
+
+@media (max-width: 480px) {
+    #main-form-container {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    h3 {
+        font-size: 1em;
+    }
+
+    .gwa-section {
+        flex-direction: column;
+    }
+}

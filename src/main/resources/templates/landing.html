@@ -9,23 +9,22 @@
 </head>
 
 <body>
-    <div id="wrapper">
-        <div id="wrapper-2">
-            <div class="contents" id="logo"><img th:src="@{/images/icon.png}" height="150" width="150"></div>
-            <div id="content-wrapper">
-                <div class="contents" id="title-wrapper">
-                    <div>
-                        <h1 id="title">ISU-IN</h1>
-                    </div>
-                </div>
-                <div class="contents" id="login">
-                    <form action="/login" method="get">
-                        <button type="submit">LOGIN</button>
-                    </form>
-                </div>
-            </div>
-        </div>
+    <div class="shape left-top"></div>
+    <div class="shape right-bottom"></div>
+    <div class="shape left-bottom"></div>
+
+    <div id="main-wrapper">
+        <img th:src="@{/images/icon.png}" height="150" width="150">
+        <h1>ISU-IN</h1>
+        <form action="/login" method="get">
+            <button type="submit" id="butt">Login</button>
+        </form>
     </div>
+
+    <footer id="foot">
+        <p>Isabela State University Input Network</p>
+        <p>A gateway to a quick and smooth enrollment</p>
+    </footer>
 </body>
 
 </html>

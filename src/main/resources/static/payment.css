@@ -1,0 +1,106 @@
+/* payment.css */
+
+/* --- Body layout --- */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #f4f6fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #3a2d46;
+    padding-top: 40px;
+}
+
+/* --- Main container --- */
+#main-container {
+    width: 90%;
+    max-width: 450px;
+    background: #ffffff;
+    border: 2px solid #b0bedf;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    padding: 40px 30px;
+    text-align: center;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* --- Tuition container --- */
+#tuition-container {
+    margin-bottom: 35px;
+}
+
+#tuition h1 {
+    font-size: 1.8em;
+    color: #162d6f;
+    border: 2px solid #6175a4;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+}
+
+/* --- Section headings --- */
+h1:not(#tuition h1) {
+    font-size: 1.6em;
+    color: #162d6f;
+    margin-bottom: 15px;
+
+}
+
+/* --- Forms --- */
+form {
+    margin-bottom: 25px;
+}
+
+/* --- Buttons --- */
+button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #162d6f;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+button:hover {
+    background-color: #0f1f4a;
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Fade-in animation --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+    #main-container {
+        padding: 25px 20px;
+    }
+
+    #tuition-container h1 {
+        font-size: 1.5em;
+    }
+
+    h1:not(#tuition-container h1) {
+        font-size: 1.4em;
+    }
+}

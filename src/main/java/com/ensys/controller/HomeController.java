@@ -1,21 +1,15 @@
 package com.ensys.controller;
 
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-
-import com.ensys.model.Student;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class HomeController {
     @RequestMapping("/")
     public String index() {
         return "landing.html";
-    }
-
-    @RequestMapping("/fakeStudent")
-    public String student() {
-        return "fakeStudent.html";
     }
 
     @RequestMapping("/login")
@@ -53,9 +47,19 @@ public class HomeController {
         return "paid.html";
     }
 
-    // @RequestMapping("/student/save")
-    // public String displaySubs() {
+    @RequestMapping("/paid")
+    public String paid() {
+        return "paid";
+    }
 
-    // return "/display.html";
-    // }
+    @RequestMapping("/not-enough")
+    public String notEnough() {
+        return "notEnough";
+    }
+
+    @RequestMapping("/admin/dashboard")
+    public String adminDashboard() {
+        return "adminDashboard";
+    }
+
 }

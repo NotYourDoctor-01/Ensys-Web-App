@@ -1,22 +1,46 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/display.css">
+<title>Enrollment System</title>
 
 <head>
     <title>Student Subjects</title>
 </head>
 
 <body>
-    <h1 th:text="'Welcome, ' + ${student.name} + '!'"></h1>
-    <p>
-        <strong>Course:</strong> <span th:text="${student.course}"></span><br>
-        <strong>Year:</strong> <span th:text="${student.yearLevel}"></span><br>
-        <strong>Semester:</strong> <span th:text="${student.semester}"></span>
-    </p>
+    <div id="main-container">
+        <div id="header-row">
+            <h1 th:text="'Welcome, ' + ${student.name} + '!'"></h1>
+            <h1 th:text="'ID No: ' + ${student.id}"></h1>
+        </div>
+        <p>
+            <strong>Course:</strong> <span th:text="${student.course}"></span><br>
+            <strong>Year:</strong> <span th:text="${student.yearLevel}"></span><br>
+            <strong>Semester:</strong> <span th:text="${student.semester}"></span>
+        </p>
 
-    <h2>Subjects this term:</h2>
-    <ul>
-        <li th:each="subject : ${subjects}" th:text="${subject.name}"></li>
-    </ul>
+        <h2>Subjects this term:</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject Name</th>
+                    <th>Units</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="subject : ${subjects}">
+                    <td th:text="${subject.name}"></td>
+                    <td th:text="${subject.units}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <form action="/payment" method="get">
+            <button type="submit">Enter payment</button>
+        </form>
+    </div>
 </body>
 
 </html>

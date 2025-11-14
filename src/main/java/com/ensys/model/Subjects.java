@@ -5,6 +5,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+// Model for Subjects object
+
 @Entity
 public class Subjects {
 
@@ -16,6 +18,7 @@ public class Subjects {
     private int year;
     private int semester;
     private String name;
+    private int units;
 
     // getters and setters
     public Long getId() {
@@ -56,5 +59,13 @@ public class Subjects {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void setUnits(int units) {
+        this.units = units;
+    }
+
+    public int getUnits() {
+        return units;
     }
 }

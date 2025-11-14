@@ -1,0 +1,148 @@
+/* student-subjects.css */
+
+/* --- Body and page layout --- */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #f4f6fa;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #3a2d46;
+    padding-top: 40px;
+}
+
+/* --- Main container --- */
+#main-container {
+    width: 90%;
+    max-width: 600px;
+    background: #ffffff;
+    border: 2px solid #b0bedf;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    padding: 40px 50px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* --- Header: Welcome left, Student ID right --- */
+#header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* Header <h1> inside row */
+#header-row h1 {
+    margin: 0;
+    color: #162d6f;
+    font-size: 1.5em;
+}
+
+/* --- Global headings (for other H1s like "Subjects this term") --- */
+h1 {
+    color: #162d6f;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #162d6f;
+    font-size: 1.5em;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #b0bedf;
+    padding-bottom: 5px;
+}
+
+/* --- Paragraphs --- */
+p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+/* --- Button --- */
+button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 15px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #162d6f;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+button:hover {
+    background-color: #0f1f4a;
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Table styling --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+}
+
+th,
+td {
+    border: 1px solid #b0bedf;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #162d6f;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: #f5f7fb;
+}
+
+tr:hover {
+    background-color: #e0e7f3;
+}
+
+/* --- Fade-in animation --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsive layout --- */
+@media (max-width: 480px) {
+    #main-container {
+        padding: 25px 15px;
+    }
+
+    #header-row h1 {
+        font-size: 1.2em;
+    }
+
+    h2 {
+        font-size: 1.2em;
+    }
+
+    td,
+    th {
+        font-size: 0.9em;
+    }
+}

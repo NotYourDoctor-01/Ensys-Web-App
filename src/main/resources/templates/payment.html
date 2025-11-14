@@ -4,19 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/payment.css">
     <title>Enrollment System</title>
 </head>
 
 <body>
-    <h1>CASH</h1>
-    <form action="/cash" method="get">
-        <button type="submit">Cash</button>
-    </form>
-    <br>
-    <h1>Installment</h1>
-    <form action="/inst" method="get">
-        <button type="submit">Installment</button>
-    </form>
+    <div id="main-container">
+        <div id="tuition">
+            <h1>Tuition Fee: Php 4000.00</h1>
+        </div>
+        <h1>Cash</h1>
+        <form action="/cash" method="get">
+            <button type="submit">Pay in Cash</button>
+        </form>
+
+        <h1>Installment</h1>
+        <form action="/inst" method="get">
+            <button type="submit">Pay in Installment</button>
+        </form>
+    </div>
 </body>
 
 </html>

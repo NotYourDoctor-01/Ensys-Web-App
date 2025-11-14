@@ -16,7 +16,7 @@ public class Subjects {
 
     private String course;
     private int year;
-    private int semester;
+    private String semester;
     private String name;
     private int units;
 
@@ -45,11 +45,11 @@ public class Subjects {
         this.year = year;
     }
 
-    public int getSemester() {
+    public String getSemester() {
         return semester;
     }
 
-    public void setSemester(int semester) {
+    public void setSemester(String semester) {
         this.semester = semester;
     }
 

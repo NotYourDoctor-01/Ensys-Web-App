@@ -10,8 +10,8 @@
 
 <body>
     <div>
-        <form action="/paid" method="get">
-            <input type="number" name="amount">
+        <form th:action="@{/pay/cash}" th:object="${cashPayment}" method="post">
+            <input type="number" name="amount" th:field="*{cashMoney}">
             <button type="submit">Pay Cash</button>
         </form>
     </div>

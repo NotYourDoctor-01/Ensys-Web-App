@@ -13,6 +13,7 @@ public class CashPayment {
     private Long id;
 
     private int cashMoney;
+    private int paymentType;
 
     public int getCashMoney() {
         return cashMoney;
@@ -20,6 +21,14 @@ public class CashPayment {
 
     public void setCashMoney(int cashMoney) {
         this.cashMoney = cashMoney;
+    }
+
+    public int getPaymentType() {
+        return paymentType;
+    }
+
+    public void setPaymentType(int paymentType) {
+        this.paymentType = paymentType;
     }
 
 }

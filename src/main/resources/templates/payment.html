@@ -16,10 +16,12 @@
         <div id="cash">
             <h1>Cash</h1>
             <div class="button-group">
-                <form action="/cash" method="get">
+                <form th:action="@{/pay/cash}" th:object="${type}" method="post">
+                    <input type="hidden" value="1" name="paymentType">
                     <button type="submit">Pay with GCash</button>
                 </form>
-                <form action="/card" method="get">
+                <form th:action="@{/pay/cash}" th:object="${type}" method="post">
+                    <input type="hidden" value="2" name="paymentType">
                     <button type="submit">Pay with Credit Card</button>
                 </form>
             </div>
@@ -28,10 +30,12 @@
         <div id="installment">
             <h1>Installment</h1>
             <div class="button-group">
-                <form action="/cashInst" method="get">
+                <form th:action="@{/pay/installment}" th:object="${type}" method="post">
+                    <input type="hidden" value="1" name="paymentType">
                     <button type="submit">Pay with GCash</button>
                 </form>
-                <form action="/cardInst" method="get">
+                <form th:action="@{/pay/installment}" th:object="${type}" method="post">
+                    <input type="hidden" value="2" name="paymentType">
                     <button type="submit">Pay with Credit Card</button>
                 </form>
             </div>

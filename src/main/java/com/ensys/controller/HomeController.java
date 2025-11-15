@@ -22,11 +22,6 @@ public class HomeController {
         return "admin.html";
     }
 
-    @RequestMapping("/payment")
-    public String payment() {
-        return "payment.html";
-    }
-
     @RequestMapping("/inst")
     public String inst() {
         return "inst.html";

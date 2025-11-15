@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
 import java.util.List;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @Controller
 public class AuthController {
@@ -36,12 +35,13 @@ public class AuthController {
         return "student";
     }
 
+    // Controller for saving student credetials to databse and fetching subjects
+    // from database for student
     @PostMapping("/student/save")
     public String studentCred(@ModelAttribute Student student, Model model) {
         studentRepo.save(student);
 
         Student lastStudent = studentRepo.findTopByOrderByIdDesc();
-        // Subjects subs = subjectRepo();
 
         int year = Integer.parseInt(lastStudent.getYearLevel());
         String semester = lastStudent.getSemester();
@@ -58,12 +58,32 @@ public class AuthController {
         return "display";
     }
 
+    // Controllers for giving the payment model to HTML page
     @GetMapping("/cash")
     public String getCashPayment(Model model) {
         model.addAttribute("cashPayment", new CashPayment());
         return "cash";
     }
 
+    @GetMapping("/card")
+    public String getCardPayment(Model model) {
+        model.addAttribute("cashPayment", new CashPayment());
+        return "card";
+    }
+
+    @GetMapping("/cashInst")
+    public String getCashInstPayment(Model model) {
+        model.addAttribute("cashPayment", new CashPayment());
+        return "cashInst";
+    }
+
+    @GetMapping("/cardInst")
+    public String getCardInstPayment(Model model) {
+        model.addAttribute("cashPayment", new CashPayment());
+        return "cardInst";
+    }
+
+    // Controller for saving cash input to database and handling cash payment
     @PostMapping("/pay/cash")
     public String enoughCash(@ModelAttribute CashPayment cashPayment, Model model) {
         cashPaymentRepo.save(cashPayment);

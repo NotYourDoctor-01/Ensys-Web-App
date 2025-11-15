@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/cashcard.css">
+    <title>Enrollment System</title>
+</head>
+
+<body>
+    <div id="main">
+        <div id="title">
+            <h1>Pay with Card</h1>
+        </div>
+        <form th:action="@{/pay/card}" th:object="${cashPayment}" method="post">
+            <label>Enter Credit Card Number:</label>
+            <input type="text" placeholder="1234 5678 90">
+
+            <label>Amount:</label>
+            <input type="number" th:field="*{cashMoney}" placeholder="Enter amount" required>
+
+            <button type="submit">Pay</button>
+        </form>
+    </div>
+</body>
+
+
+</html>

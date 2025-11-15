@@ -13,15 +13,30 @@
         <div id="tuition">
             <h1>Tuition Fee: Php 4000.00</h1>
         </div>
-        <h1>Cash</h1>
-        <form action="/cash" method="get">
-            <button type="submit">Pay in Cash</button>
-        </form>
+        <div id="cash">
+            <h1>Cash</h1>
+            <div class="button-group">
+                <form action="/cash" method="get">
+                    <button type="submit">Pay with GCash</button>
+                </form>
+                <form action="/card" method="get">
+                    <button type="submit">Pay with Credit Card</button>
+                </form>
+            </div>
+        </div>
 
-        <h1>Installment</h1>
-        <form action="/inst" method="get">
-            <button type="submit">Pay in Installment</button>
-        </form>
+        <div id="installment">
+            <h1>Installment</h1>
+            <div class="button-group">
+                <form action="/cashInst" method="get">
+                    <button type="submit">Pay with GCash</button>
+                </form>
+                <form action="/cardInst" method="get">
+                    <button type="submit">Pay with Credit Card</button>
+                </form>
+            </div>
+        </div>
+
     </div>
 </body>
 

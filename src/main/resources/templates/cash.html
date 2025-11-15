@@ -4,15 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/cash.css">
+    <link rel="stylesheet" href="/cashcard.css">
     <title>Enrollment System</title>
 </head>
 
 <body>
-    <div>
+    <div id="main">
+        <div id="title">
+            <h1>Pay with Cash</h1>
+        </div>
         <form th:action="@{/pay/cash}" th:object="${cashPayment}" method="post">
-            <input type="number" name="amount" th:field="*{cashMoney}">
-            <button type="submit">Pay Cash</button>
+            <label>Enter Phone Number:</label>
+            <input type="text" placeholder="0912 345 6789" required>
+
+            <label>Amount:</label>
+            <input type="number" th:field="*{cashMoney}" placeholder="Enter amount" required>
+
+            <button type="submit">Pay</button>
         </form>
     </div>
 </body>

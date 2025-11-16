@@ -4,29 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/installment.css">
+    <link rel="stylesheet" href="/cashcard.css">
     <title>Enrollment System</title>
 </head>
 
 <body>
-    <div>
+    <div id="main">
         <div id="title">
-            <h1>Pay Installment with Cash</h1>
+            <h1>Pay with Cash</h1>
+            <h3 th:text="'Due this month' + ${installment.month}"></h3>
         </div>
-        <div>
-            <form th:action="@{/submit/installment}" th:object="${installment}" method="post">
-                <label>2 Month</label>
-                <input type="radio" value="2" th:field="@{period}">
-                <label>3 Months</label>
-                <input type="radio" value="3" th:field="@{period}">
-                <label>5 Months</label>
-                <input type="radio" value="5" th:field="@{period}">
-                <button type="submit">Pay</button>
-            </form>
-        </div>
-        <div>
+        <form th:action="@{/submit/installment}" th:object="${installment}" method="post">
+            <label>Enter Phone Number:</label>
+            <input type="text" placeholder="0912 345 6789" required>
 
-        </div>
+            <label>Amount:</label>
+            <input type="number" th:field="*{cashMoney}" placeholder="Enter amount" required>
+
+            <button type="submit">Pay</button>
+        </form>
     </div>
 </body>
 

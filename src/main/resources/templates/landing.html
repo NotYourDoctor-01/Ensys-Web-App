@@ -9,22 +9,87 @@
 </head>
 
 <body>
-    <div class="shape left-top"></div>
-    <div class="shape right-bottom"></div>
-    <div class="shape left-bottom"></div>
+    <div id="landing-wrapper">
 
-    <div id="main-wrapper">
-        <img th:src="@{/images/icon.png}" height="150" width="150">
-        <h1>ISU-IN</h1>
-        <form action="/login" method="get">
-            <button type="submit" id="butt">Login</button>
-        </form>
+        <div class="shape left-top"></div>
+        <div class="shape right-bottom"></div>
+        <div class="shape left-bottom"></div>
+
+        <div id="main-wrapper">
+            <img th:src="@{/images/icon.png}" height="150" width="150">
+            <h1>ISU-IN</h1>
+            <form th:action="@{/login}" method="get">
+                <button type="submit">Login</button>
+            </form>
+        </div>
+
+        <div id="details">
+            <div id="description">
+                <h2>What ISU-IN can do</h2>
+                <div class="do">
+                    <h3>Student Information Management</h3>
+                    <h5>Add and track student profiles</h5>
+                </div>
+                <div class="do">
+                    <h3>Course & Subject Tracking</h3>
+                    <h5>View and manage courses, year levels, and subjects</h5>
+                </div>
+                <div class="do">
+                    <h3>Tuition Payment Handling</h3>
+                    <h5>Record payments and monitor payment status easily</h5>
+                </div>
+            </div>
+
+            <div id="canDo">
+                <h2>How It Works</h2>
+                <div class="how">
+                    <h3>Enter Student Information</h3>
+                    <h5>Fill out the student's details in the form</h5>
+                </div>
+                <div class="how">
+                    <h3>Select Course and Semester</h3>
+                    <h5>Choose the correct year and term</h5>
+                </div>
+                <div class="how">
+                    <h3>Process Payments</h3>
+                    <h5>Input tuition fees to record payments</h5>
+                </div>
+                <div class="how">
+                    <h3>View Records</h3>
+                    <h5>Access students details and payment history instantly</h5>
+                </div>
+            </div>
+
+
+            <div id="whyUse">
+                <h2>Why Use ISU-IN</h2>
+                <div class="why">
+                    <h3>Fast & Efficient</h3>
+                    <h5>Reduce manual paperwork and streamline enrollment</h5>
+                </div>
+                <div class="why">
+                    <h3>Accurate & Reliable</h3>
+                    <h5>Keep all student records and payments organized</h5>
+                </div>
+                <div class="why">
+                    <h3>Accessible Anywhere</h3>
+                    <h5>Manage enrollment data from any device</h5>
+                </div>
+                <div class="why">
+                    <h3>User-Friendly</h3>
+                    <h5>Designed for simplicity with no complicated steps required</h5>
+                </div>
+            </div>
+        </div>
+
+
     </div>
 
     <footer id="foot">
         <p>Isabela State University Input Network</p>
         <p>A gateway to a quick and smooth enrollment</p>
     </footer>
+
 </body>
 
 </html>

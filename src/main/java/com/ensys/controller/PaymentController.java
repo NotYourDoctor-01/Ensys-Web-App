@@ -72,18 +72,7 @@ public class PaymentController {
     @PostMapping("/pay/installment")
     public String getInstallmentType(@ModelAttribute PaymentType paymentType, Model model) {
         paymentTypeRepo.save(paymentType);
-
-        PaymentType lastPaymentType = paymentTypeRepo.findTopByOrderByIdDesc();
-
-        int type = lastPaymentType.getPaymentType();
-
-        if (type == 1) {
-            model.addAttribute("installment", new Installment());
-            return "cashInst";
-        } else {
-            model.addAttribute("installment", new Installment());
-            return "cardInst";
-        }
+        return "cashInst";
     }
 
     @PostMapping("/pay/choose-installment-period")
@@ -111,8 +100,17 @@ public class PaymentController {
         installment.setTotalPay(total);
         installmentRepo.save(installment);
 
-        model.addAttribute("installment", installment);
-        return "payInst";
+        PaymentType lastPaymentType = paymentTypeRepo.findTopByOrderByIdDesc();
+
+        int type = lastPaymentType.getPaymentType();
+
+        if (type == 1) {
+            model.addAttribute("installment", installment);
+            return "cashInst";
+        } else {
+            model.addAttribute("installment", installment);
+            return "cardInst";
+        }
     }
 
     @PostMapping("/submit/installment")

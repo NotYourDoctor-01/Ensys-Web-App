@@ -29,29 +29,22 @@ public class PaymentController {
 
     @GetMapping("/payment")
     public String showPaymentOptions(Model model) {
-        model.addAttribute("type", new PaymentType());
         return "payment";
     }
 
-    @PostMapping("/pay/cash")
-    public String choosePayment(@ModelAttribute PaymentType paymentType, Model model) {
-        paymentTypeRepo.save(paymentType);
-
-        PaymentType lastPaymentType = paymentTypeRepo.findTopByOrderByIdDesc();
-        int type = lastPaymentType.getPaymentType();
-
-        System.out.println("LAST PAYMENT TYPE: " + type);
-
-        if (type == 1) {
-            model.addAttribute("cashPayment", new CashPayment());
-            return "cash";
-        } else {
-            model.addAttribute("cardPayment", new CashPayment());
-            return "card";
-        }
+    @GetMapping("/pay/cash")
+    public String payCash(@ModelAttribute CashPayment cashPayment, Model model) {
+        model.addAttribute("cashPayment", new CashPayment());
+        return "cash";
     }
 
-    @PostMapping("/submit/cash")
+    @GetMapping("/pay/card")
+    public String payCard(@ModelAttribute CashPayment cashPayment, Model model) {
+        model.addAttribute("cardPayment", new CashPayment());
+        return "card";
+    }
+
+    @PostMapping("/submit-payment")
     public String submitCashPayment(@ModelAttribute CashPayment cashPayment, Model model) {
         cashPaymentRepo.save(cashPayment);
 
@@ -69,14 +62,20 @@ public class PaymentController {
         }
     }
 
-    @PostMapping("/pay/installment")
-    public String getInstallmentType(@ModelAttribute PaymentType paymentType, Model model) {
-        paymentTypeRepo.save(paymentType);
-        return "cashInst";
+    @GetMapping("/pay/choose-cash-installment-period")
+    public String installmentPeriodCash(@ModelAttribute Installment installment, Model model) {
+        model.addAttribute("installment", new Installment());
+        return "installmentPeriodCash";
     }
 
-    @PostMapping("/pay/choose-installment-period")
-    public String chooseInstallment(@ModelAttribute Installment installment, Model model) {
+    @GetMapping("/pay/choose-card-installment-period")
+    public String installmentPeriodCard(@ModelAttribute Installment installment, Model model) {
+        model.addAttribute("installment", new Installment());
+        return "installmentPeriodCard";
+    }
+
+    @PostMapping("/pay/cash-installment")
+    public String calcCashInstallment(@ModelAttribute Installment installment, Model model) {
         installmentRepo.save(installment);
 
         int period = installment.getPeriod();
@@ -100,17 +99,37 @@ public class PaymentController {
         installment.setTotalPay(total);
         installmentRepo.save(installment);
 
-        PaymentType lastPaymentType = paymentTypeRepo.findTopByOrderByIdDesc();
+        model.addAttribute("installment", installment);
+        return "cashInst";
+    }
 
-        int type = lastPaymentType.getPaymentType();
+    @PostMapping("/pay/card-installment")
+    public String calcCardInstallment(@ModelAttribute Installment installment, Model model) {
+        installmentRepo.save(installment);
 
-        if (type == 1) {
-            model.addAttribute("installment", installment);
-            return "cashInst";
-        } else {
-            model.addAttribute("installment", installment);
-            return "cardInst";
+        int period = installment.getPeriod();
+        double monthlyPay = 0;
+        double total = 0;
+
+        switch (period) {
+            case 2:
+                monthlyPay = (4000 + (4000 * 0.1)) / period;
+                break;
+            case 3:
+                monthlyPay = (4000 + (4000 * 0.15)) / period;
+                break;
+            case 5:
+                monthlyPay = (4000 + (4000 * 0.2)) / period;
+                break;
         }
+        total = monthlyPay * period;
+
+        installment.setMonthlyPay(monthlyPay);
+        installment.setTotalPay(total);
+        installmentRepo.save(installment);
+
+        model.addAttribute("installment", installment);
+        return "cardInst";
     }
 
     @PostMapping("/submit/installment")

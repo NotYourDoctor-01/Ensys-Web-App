@@ -13,7 +13,7 @@
         <div id="title">
             <h1>Pay with Cash</h1>
         </div>
-        <form th:action="@{/pay/installment/now}" th:object="${installment}" method="post">
+        <form th:action="@{/pay/installment}" th:object="${installment}" method="post">
             <label>Enter Phone Number:</label>
             <input type="text" placeholder="0912 345 6789" required>
 

@@ -1,0 +1,62 @@
+/* Center the entire content */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+    background-color: #f4f7ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Main wrapper */
+body>div {
+    text-align: center;
+    background: white;
+    padding: 40px 60px;
+    border-radius: 12px;
+    border: 2px solid #b0bedf;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* PAID title */
+h1 {
+    margin: 0 0 10px 0;
+    font-size: 3rem;
+    font-weight: 900;
+    color: #162d6f;
+}
+
+/* Change text */
+h3 {
+    margin: 0 0 25px 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #1c2f63;
+}
+
+/* Button styling matching your theme */
+button {
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 700;
+    background-color: #162d6f;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    width: 100%;
+}
+
+/* Hover */
+button:hover {
+    background-color: #0f1f4a;
+    transform: scale(1.05);
+}
+
+/* Add slight shadow on press */
+button:active {
+    transform: scale(0.97);
+}

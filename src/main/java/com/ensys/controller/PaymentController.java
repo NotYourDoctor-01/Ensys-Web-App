@@ -24,14 +24,13 @@ public class PaymentController {
     @Autowired
     private InstallmentRepo installmentRepo;
 
-    @Autowired
-    private PaymentTypeRepo paymentTypeRepo;
-
+    // View for choosing payment type
     @GetMapping("/payment")
     public String showPaymentOptions(Model model) {
         return "payment";
     }
 
+    // View for paying through cash
     @GetMapping("/pay/cash")
     public String payCash(@ModelAttribute CashPayment cashPayment, Model model) {
         model.addAttribute("cashPayment", new CashPayment());
@@ -44,6 +43,7 @@ public class PaymentController {
         return "card";
     }
 
+    // Controller for calculating cash payment
     @PostMapping("/submit-payment")
     public String submitCashPayment(@ModelAttribute CashPayment cashPayment, Model model) {
         cashPaymentRepo.save(cashPayment);
@@ -62,6 +62,7 @@ public class PaymentController {
         }
     }
 
+    // View for paying through installment
     @GetMapping("/pay/choose-cash-installment-period")
     public String installmentPeriodCash(@ModelAttribute Installment installment, Model model) {
         model.addAttribute("installment", new Installment());
@@ -124,25 +125,35 @@ public class PaymentController {
         }
         total = monthlyPay * period;
 
-        installment.setMonthlyPay(monthlyPay);
+        installment.setMonthlyPay(Math.round(monthlyPay * 100.0) / 100.0);
         installment.setTotalPay(total);
         installmentRepo.save(installment);
 
-        model.addAttribute("installment", installment);
+        Installment lastInstallment = installmentRepo.findTopByOrderByIdDesc();
+
+        model.addAttribute("lastInstallment", lastInstallment);
         return "cardInst";
     }
 
     @PostMapping("/submit/installment")
     public String submitInstallment(@ModelAttribute Installment installment, Model model) {
-        double paid = installment.getMoney();
-        double due = installment.getMonthlyPay();
+
+        Installment lastInst = installmentRepo.findById(installment.getId()).orElseThrow();
+
+        lastInst.setMoney(installment.getMoney());
+        installmentRepo.save(lastInst);
+
+        double paid = lastInst.getMoney();
+        double due = lastInst.getMonthlyPay();
+
+        System.out.println(paid);
+        System.out.println(due);
 
         if (paid >= due) {
             double change = paid - due;
-            model.addAttribute("change", change);
+            model.addAttribute("change", Math.round(change * 100.0) / 100.0);
             return "paid";
         } else {
-            model.addAttribute("installment", installment);
             return "notEnough";
         }
     }

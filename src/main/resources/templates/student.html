@@ -20,15 +20,15 @@
                 </div>
                 <div>
                     <label>Full Name</label>
-                    <input type="text" th:field="*{name}" placeholder="Juan D. Cruz">
+                    <input type="text" th:field="*{name}" placeholder="Juan D. Cruz" required>
                 </div>
                 <div>
                     <label>Address: </label>
-                    <input type="text">
+                    <input type="text" required>
                 </div>
                 <div>
                     <label>Email Address: </label>
-                    <input type="email" th:field="*{email}">
+                    <input type="email" th:field="*{email}" required>
                 </div>
                 <div>
                     <label>Dialect Spoken: </label>
@@ -36,7 +36,7 @@
                 </div>
                 <div>
                     <label>Birthdate: </label>
-                    <input th:field="*{birthday}" type="text" placeholder="MM-DD-YYYY">
+                    <input th:field="*{birthday}" type="text" placeholder="MM-DD-YYYY" required>
                 </div>
                 <div>
                     <label>Birth Orer: </label>
@@ -277,8 +277,7 @@
                     </div>
                     <div>
                         <label>Select Program (Course)</label>
-                        <select id="program" th:field="*{course}">
-                            <option value="">Select a program</option>
+                        <select id="program" th:field="*{course}" required>
                             <option value="BSCS">Bachelor of Science in Computer Science</option>
                             <option value="BSDSA">Bachelor of Science in Data Science and Analytics</option>
                             <option value="BSIS">Bachelor of Science in Information Systems</option>
@@ -292,7 +291,7 @@
                     </div>
                     <div>
                         <label>Enter Year</label>
-                        <select id="year" th:field="*{yearLevel}">
+                        <select id="year" th:field="*{yearLevel}" required>
                             <option value="1">1st Year</option>
                             <option value="2">2nd Year</option>
                             <option value="3">3rd Year</option>
@@ -301,7 +300,7 @@
                     </div>
                     <div>
                         <label>Enter Semester</label>
-                        <select id="semester" th:field="*{semester}">
+                        <select id="semester" th:field="*{semester}" required>
                             <option value="1">1st Semester</option>
                             <option value="2">2nd Semester</option>
                             <option value="Midyear">Midyear</option>

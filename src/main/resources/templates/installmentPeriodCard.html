@@ -9,25 +9,33 @@
 </head>
 
 <body>
-    <div>
+    <div id="main">
         <div id="title">
             <h1>Pay Installment with Card</h1>
         </div>
-        <div>
-            <form th:action="@{/pay/card-installment}" th:object="${installment}" method="post">
-                <label>2 Month</label>
-                <input type="radio" value="2" th:field="*{period}">
-                <label>3 Months</label>
-                <input type="radio" value="3" th:field="*{period}">
-                <label>5 Months</label>
-                <input type="radio" value="5" th:field="*{period}">
-                <button type="submit">Pay</button>
-            </form>
-        </div>
-        <div>
 
-        </div>
+        <form th:action="@{/pay/card-installment}" th:object="${installment}" method="post">
+
+            <label class="radio-option">
+                <input type="radio" id="two" value="2" th:field="*{period}">
+                <span>2 Months</span>
+            </label>
+
+            <label class="radio-option">
+                <input type="radio" id="three" value="3" th:field="*{period}">
+                <span>3 Months</span>
+            </label>
+
+            <label class="radio-option">
+                <input type="radio" id="five" value="5" th:field="*{period}">
+                <span>5 Months</span>
+            </label>
+
+
+            <button type="submit">Pay</button>
+        </form>
     </div>
+
 </body>
 
 </html>

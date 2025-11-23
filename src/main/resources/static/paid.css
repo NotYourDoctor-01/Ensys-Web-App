@@ -1,62 +1,101 @@
-/* Center the entire content */
+/* --- Base Body --- */
 body {
     margin: 0;
     padding: 0;
-    font-family: "Segoe UI", sans-serif;
-    background-color: #f4f7ff;
+    height: 100vh;
+    background: #f4f6fa;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #3a2d46;
 }
 
-/* Main wrapper */
-body>div {
-    text-align: center;
-    background: white;
-    padding: 40px 60px;
-    border-radius: 12px;
+/* --- Main Container --- */
+div {
+    background: #ffffff;
     border: 2px solid #b0bedf;
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    border-radius: 15px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    padding: 50px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    animation: fadeIn 0.8s ease-out;
 }
 
-/* PAID title */
+/* --- Heading --- */
 h1 {
-    margin: 0 0 10px 0;
-    font-size: 3rem;
-    font-weight: 900;
+    margin: 0;
+    font-size: 2.2em;
     color: #162d6f;
-}
-
-/* Change text */
-h3 {
-    margin: 0 0 25px 0;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: #1c2f63;
-}
-
-/* Button styling matching your theme */
-button {
-    padding: 12px 28px;
-    font-size: 1rem;
     font-weight: 700;
-    background-color: #162d6f;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: 0.25s ease;
-    width: 100%;
 }
 
-/* Hover */
+h3 {
+    margin: 0;
+    font-size: 1.2em;
+    color: #3a2d46;
+}
+
+/* --- Buttons --- */
+button {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #162d6f;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
 button:hover {
     background-color: #0f1f4a;
     transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* Add slight shadow on press */
-button:active {
-    transform: scale(0.97);
+/* --- Multiple Buttons Spacing --- */
+form+form {
+    margin-top: 15px;
+}
+
+/* --- Fade-in Animation --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+    div {
+        padding: 30px 20px;
+        gap: 20px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    h3 {
+        font-size: 1em;
+    }
+
+    button {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
 }

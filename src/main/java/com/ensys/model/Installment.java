@@ -18,6 +18,14 @@ public class Installment {
     private double totalPay;
     private int paymentType;
 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public int getPeriod() {
         return period;
     }

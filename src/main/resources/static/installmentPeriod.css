@@ -1,102 +1,150 @@
-/* GENERAL PAGE LAYOUT --------------------------------------------------- */
-
+/* --- Base Body --- */
 body {
     margin: 0;
     padding: 0;
-    font-family: "Segoe UI", sans-serif;
-    background-color: #f4f7ff;
+    height: 100vh;
+    background: #f4f6fa;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #3a2d46;
 }
 
-/* MAIN CARD ------------------------------------------------------------- */
-
-body>div {
-    background: white;
-    padding: 40px 60px;
-    border-radius: 12px;
+/* --- Main Container --- */
+#main {
+    background: #ffffff;
     border: 2px solid #b0bedf;
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    border-radius: 15px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
     text-align: center;
-    width: 430px;
+    width: 90%;
+    max-width: 450px;
+    animation: fadeIn 0.8s ease-out;
 }
 
-/* TITLE --------------------------------------------------------- */
-
+/* --- Title --- */
 #title h1 {
-    margin-top: 0;
-    margin-bottom: 25px;
-    font-size: 1.8rem;
-    font-weight: 800;
+    margin: 0;
+    font-size: 1.8em;
     color: #162d6f;
+    font-weight: 700;
 }
 
-/* RADIO BUTTON GROUP (turn radio + label into square buttons) --- */
-
+/* --- Form Section --- */
 form {
     display: flex;
     flex-direction: column;
+    gap: 18px;
+}
+
+/* --- Radio Row (label + button) --- */
+.radio-option {
+    display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid #b0bedf;
+    border-radius: 10px;
 }
 
-/* Hide the default radio */
+/* --- Radio Buttons --- */
 input[type="radio"] {
-    display: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 3px solid #162d6f;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
 }
 
-/* Convert label into a button */
+input[type="radio"]:checked {
+    background-color: #162d6f;
+    box-shadow: 0 0 0 3px #d6def4 inset;
+}
+
+/* --- Labels --- */
 label {
-    background-color: #e5ecff;
-    color: #162d6f;
-    padding: 12px 20px;
-    width: 100%;
-    text-align: center;
-    font-weight: 700;
-    border-radius: 10px;
-    border: 2px solid #b0bedf;
-    cursor: pointer;
-    transition: 0.25s ease;
-    user-select: none;
-}
-
-/* Hover state */
-label:hover {
-    background-color: #d4e0ff;
-    transform: scale(1.03);
-}
-
-/* When radio is checked → highlight the label */
-input[type="radio"]:checked+label {
-    background-color: #162d6f;
-    color: white;
-    border-color: #162d6f;
-    transform: scale(1.03);
-}
-
-/* BUTTON --------------------------------------------------------- */
-
-button {
-    padding: 12px 28px;
-    width: 100%;
     font-size: 1rem;
-    font-weight: 700;
-    background-color: #162d6f;
-    color: white;
-    border: none;
-    border-radius: 10px;
+    font-weight: 600;
     cursor: pointer;
-    transition: 0.25s ease;
-    margin-top: 10px;
+    color: #162d6f;
+}
+
+/* Clicking label selects the radio */
+label[for] {
+    cursor: pointer;
+}
+
+/* --- Submit Button --- */
+button {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #162d6f;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
 button:hover {
     background-color: #0f1f4a;
     transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-button:active {
-    transform: scale(0.97);
+/* --- Animation --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsive --- */
+@media (max-width: 480px) {
+    #main {
+        padding: 30px 25px;
+        gap: 20px;
+    }
+
+    #title h1 {
+        font-size: 1.4em;
+    }
+
+    button {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid #b0bedf;
+    border-radius: 10px;
+    cursor: pointer;
+    /* make whole box clickable */
+    user-select: none;
+}
+
+.radio-option input[type="radio"] {
+    pointer-events: none;
+    /* clicking the box triggers it, not radio directly */
 }

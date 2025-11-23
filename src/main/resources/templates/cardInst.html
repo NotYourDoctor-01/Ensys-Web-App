@@ -12,9 +12,12 @@
     <div id="main">
         <div id="title">
             <h1>Pay with Credit Card</h1>
-            <h3 th:text="'Due this month: Php ' + ${installment.monthlyPay}"></h3>
+            <h3 th:text="'Due this month: Php ' + ${lastInstallment.monthlyPay}"></h3>
         </div>
-        <form th:action="@{/submit/installment}" th:object="${installment}" method="post">
+        <form th:action="@{/submit/installment}" th:object="${lastInstallment}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
             <label>Enter Credit Card Number:</label>
             <input type="text" placeholder="123 4567 8901" required>
 
@@ -23,6 +26,7 @@
 
             <button type="submit">Pay</button>
         </form>
+
     </div>
 </body>
 

@@ -1,101 +1,66 @@
-/* --- Base Body --- */
+/* ===== Overall page ===== */
 body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6fc;
     margin: 0;
     padding: 0;
-    height: 100vh;
-    background: #f4f6fa;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: #3a2d46;
+    height: 100vh;
 }
 
-/* --- Main Container --- */
-div {
-    background: #ffffff;
-    border: 2px solid #b0bedf;
-    border-radius: 15px;
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
-    padding: 50px 60px;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
+/* ===== Center Card ===== */
+body>div {
+    background: white;
+    padding: 40px 60px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     text-align: center;
-    width: 90%;
-    max-width: 400px;
-    animation: fadeIn 0.8s ease-out;
+    width: 400px;
 }
 
-/* --- Heading --- */
+/* ===== Headings ===== */
 h1 {
-    margin: 0;
-    font-size: 2.2em;
     color: #162d6f;
-    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 36px;
+}
+
+h2 {
+    color: #1a1a1a;
+    margin-top: 5px;
+    margin-bottom: 25px;
 }
 
 h3 {
-    margin: 0;
-    font-size: 1.2em;
-    color: #3a2d46;
+    color: #2b4fa5;
+    margin: 5px 0 20px 0;
 }
 
-/* --- Buttons --- */
+/* ===== Buttons ===== */
 button {
+    margin-top: 10px;
     width: 100%;
-    padding: 15px 20px;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #ffffff;
-    background-color: #162d6f;
+    padding: 12px;
+    font-size: 18px;
+
+    background: #162d6f;
+    color: white;
     border: none;
-    border-radius: 8px;
+
+    border-radius: 10px;
     cursor: pointer;
-    transition: all 0.3s ease;
+
+    transition: 0.15s ease;
 }
 
 button:hover {
-    background-color: #0f1f4a;
-    transform: scale(1.05);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    background: #1f3fa0;
+    transform: translateY(-2px);
 }
 
-/* --- Multiple Buttons Spacing --- */
-form+form {
-    margin-top: 15px;
-}
-
-/* --- Fade-in Animation --- */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* --- Responsive --- */
-@media (max-width: 480px) {
-    div {
-        padding: 30px 20px;
-        gap: 20px;
-    }
-
-    h1 {
-        font-size: 1.8em;
-    }
-
-    h3 {
-        font-size: 1em;
-    }
-
-    button {
-        padding: 12px 15px;
-        font-size: 0.95rem;
-    }
+form {
+    margin-top: 10px;
 }

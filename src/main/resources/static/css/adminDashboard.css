@@ -1,0 +1,155 @@
+/* --- Base Body --- */
+body {
+    margin: 0;
+    padding: 30px;
+    background: #f4f6fa;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #3a2d46;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* --- Total Students Box --- */
+#total {
+    background: #ffffff;
+    border: 2px solid #b0bedf;
+    border-radius: 12px;
+    padding: 20px 30px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.7s ease-out;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+}
+
+#total h2 {
+    margin: 0;
+    color: #162d6f;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* --- Filter Form --- */
+form {
+    background: #ffffff;
+    border: 2px solid #b0bedf;
+    border-radius: 12px;
+    padding: 25px 35px;
+    width: 90%;
+    max-width: 800px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.7s ease-out;
+}
+
+form label {
+    font-weight: 600;
+    color: #162d6f;
+}
+
+form select {
+    padding: 10px 12px;
+    border: 2px solid #b0bedf;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    flex: 1;
+    min-width: 140px;
+    cursor: pointer;
+    background-color: #ffffff;
+}
+
+form select:focus {
+    outline: none;
+    border-color: #162d6f;
+}
+
+/* --- Buttons --- */
+button {
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    background-color: #162d6f;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    background-color: #0f1f4a;
+    transform: scale(1.05);
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Student List Table --- */
+#list {
+    background: #ffffff;
+    border: 2px solid #b0bedf;
+    border-radius: 12px;
+    padding: 20px;
+    width: 90%;
+    max-width: 900px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.7s ease-out;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+thead tr {
+    background: #162d6f;
+    color: #ffffff;
+}
+
+th,
+td {
+    padding: 12px 15px;
+    border: 1px solid #b0bedf;
+    text-align: left;
+}
+
+tbody tr:nth-child(even) {
+    background: #f0f3fa;
+}
+
+tbody tr:hover {
+    background-color: #e1e8f7;
+    transition: 0.2s ease-in-out;
+}
+
+/* --- Fade-in Animation --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+
+    form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    th,
+    td {
+        font-size: 0.85rem;
+        padding: 10px;
+    }
+}

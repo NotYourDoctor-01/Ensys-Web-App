@@ -47,9 +47,4 @@ public class HomeController {
         return "notEnough";
     }
 
-    @RequestMapping("/admin/dashboard")
-    public String adminDashboard() {
-        return "adminDashboard";
-    }
-
 }

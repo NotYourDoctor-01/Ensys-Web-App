@@ -20,7 +20,7 @@
                 </div>
                 <div>
                     <label>Full Name</label>
-                    <input type="text" th:field="*{name}" placeholder="Juan D. Cruz" required>
+                    <input type="text" th:field="*{name}" placeholder="Juan D Cruz" required>
                 </div>
                 <div>
                     <label>Address: </label>
@@ -36,10 +36,10 @@
                 </div>
                 <div>
                     <label>Birthdate: </label>
-                    <input th:field="*{birthday}" type="text" placeholder="MM-DD-YYYY" required>
+                    <input th:field="*{birthday}" type="date" min="1995-01-01" max="2025-12-31" required>
                 </div>
                 <div>
-                    <label>Birth Orer: </label>
+                    <label>Birth Order: </label>
                     <select>
                         <option>1</option>
                         <option>2</option>
@@ -125,12 +125,15 @@
                     <input type="text">
                 </div>
                 <div>
-                    <label>Do you have a disability?</label><br>
-                    <label>Physical</label><input type="checkbox"><br>
-                    <label>Mental</label><input type="checkbox"><br>
-                    <label>Intellectual</label><input type="checkbox"><br>
-                    <label>Sensory Impairment</label><input type="checkbox">
+                    <label>Do you have a disability?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="disability" value="Physical">Physical</label>
+                        <label><input type="checkbox" name="disability" value="Mental">Mental</label>
+                        <label><input type="checkbox" name="disability" value="Intellectual">Intellectual</label>
+                        <label><input type="checkbox" name="disability" value="Sensory">Sensory Impairment</label>
+                    </div>
                 </div>
+
                 <br>
                 <div>
                     <h3>Educational Background</h3>

@@ -3,13 +3,12 @@ package com.ensys.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.ensys.model.Student;
 import com.ensys.repository.StudentRepo;
 
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 
 import java.util.List;
 
@@ -18,5 +17,33 @@ public class AdminController {
 
     @Autowired
     private StudentRepo studentRepo;
+
+    @GetMapping("/admin-dashboard")
+    public String adminDashboard(@RequestParam(required = false) String yearLevel,
+            @RequestParam(required = false) String course, @RequestParam(required = false) String semester,
+            Model model) {
+        List<Student> students;
+
+        boolean filterByYear = (yearLevel != null && !yearLevel.isEmpty());
+        boolean filterByCourse = (course != null && !course.isEmpty());
+        boolean filterBySemester = (semester != null && !semester.isEmpty());
+
+        if (filterByYear && filterByCourse && filterBySemester) {
+            students = studentRepo.findByYearLevelAndCourseAndSemester(yearLevel, course, semester);
+        } else if (filterByCourse) {
+            students = studentRepo.findByCourse(course);
+        } else if (filterByYear) {
+            students = studentRepo.findByYearLevel(yearLevel);
+        } else if (filterBySemester) {
+            students = studentRepo.findBySemester(semester);
+        } else {
+            students = studentRepo.findAll();
+        }
+
+        model.addAttribute("students", students);
+        model.addAttribute("total", students.size());
+
+        return "adminDashboard";
+    }
 
 }

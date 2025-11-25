@@ -7,4 +7,12 @@ import java.util.List;
 
 public interface StudentRepo extends JpaRepository<Student, Long> {
     Student findTopByOrderByIdDesc();
+
+    List<Student> findByYearLevelAndCourseAndSemester(String yearLevel, String course, String semester);
+
+    List<Student> findByCourse(String course);
+
+    List<Student> findBySemester(String semester);
+
+    List<Student> findByYearLevel(String yearLevel);
 }

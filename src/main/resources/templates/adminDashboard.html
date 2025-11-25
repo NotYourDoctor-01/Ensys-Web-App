@@ -1,15 +1,80 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/adminDashboard.css">
-    <title>Enrollment System</title>
+    <title>Student List</title>
 </head>
 
 <body>
-    <h1>COUNT</h1>
+
+    <div id="total">
+        <h2 th:text="'Total Students: ' + ${total}"></h2>
+    </div>
+
+    <form method="get" action="/admin-dashboard">
+
+        <label>Year:</label>
+
+        <select name="yearLevel">
+            <option value="">All</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+        </select>
+
+        <label>Course:</label>
+        <select name="course">
+            <option value="">All</option>
+            <option value="BSCS">Bachelor of Science in Computer Science</option>
+            <option value="BSDSA">Bachelor of Science in Data Science and Analytics</option>
+            <option value="BSIS">Bachelor of Science in Information Systems</option>
+            <option value="BSIT-WMAD">Bachelor of Science in Information Technology - Web and Mobile
+                Applications Development</option>
+            <option value="BSIT-NS">Bachelor of Science in Information Technology - Networking and
+                Security</option>
+            <option value="BLIS">Bachelor of Library and Information Science</option>
+            <option value="MIT">Master in Information Technology</option>
+        </select>
+
+        <label>Semester:</label>
+        <select name="semester">
+            <option value="">All</option>
+            <option value="1">1st semester</option>
+            <option value="2">2nd semester</option>
+            <option value="Midyear">Midyear</option>
+        </select>
+
+        <button type="submit">Filter</button>
+    </form>
+
+    <div id="list">
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Year</th>
+                    <th>Semester</th>
+                    <th>Course</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="s : ${students}">
+                    <td th:text="${s.id}"></td>
+                    <td th:text="${s.name}"></td>
+                    <td th:text="${s.yearLevel}"></td>
+                    <td th:text="${s.semester}"></td>
+                    <td th:text="${s.course}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
 </body>
 
 </html>

@@ -75,6 +75,7 @@ public class PaymentController {
         return "installmentPeriodCard";
     }
 
+    // Controller for calculating payment for installment
     @PostMapping("/pay/cash-installment")
     public String calcCashInstallment(@ModelAttribute Installment installment, Model model) {
         installmentRepo.save(installment);

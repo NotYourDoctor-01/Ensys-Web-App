@@ -18,6 +18,7 @@ public class AdminController {
     @Autowired
     private StudentRepo studentRepo;
 
+    // Controller for showing total student count and list of enrolled students
     @GetMapping("/admin-dashboard")
     public String adminDashboard(@RequestParam(required = false) String yearLevel,
             @RequestParam(required = false) String course, @RequestParam(required = false) String semester,
@@ -28,6 +29,7 @@ public class AdminController {
         boolean filterByCourse = (course != null && !course.isEmpty());
         boolean filterBySemester = (semester != null && !semester.isEmpty());
 
+        // Filter student list
         if (filterByYear && filterByCourse && filterBySemester) {
             students = studentRepo.findByYearLevelAndCourseAndSemester(yearLevel, course, semester);
         } else if (filterByCourse) {
@@ -40,9 +42,11 @@ public class AdminController {
             students = studentRepo.findAll();
         }
 
+        // Add students and total objects to adminDashboard view
         model.addAttribute("students", students);
         model.addAttribute("total", students.size());
 
+        // Return adminDashboard.html view
         return "adminDashboard";
     }
 

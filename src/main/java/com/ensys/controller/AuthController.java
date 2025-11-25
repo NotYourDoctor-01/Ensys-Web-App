@@ -24,6 +24,7 @@ public class AuthController {
     @Autowired
     private SubjectRepo subjectRepo;
 
+    // Create new Student object and displaying student.html view
     @GetMapping("/student")
     public String showStudentForm(Model model) {
         model.addAttribute("student", new Student());

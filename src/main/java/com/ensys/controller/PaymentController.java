@@ -95,7 +95,7 @@ public class PaymentController {
         }
         total = monthlyPay * period;
 
-        installment.setMonthlyPay(monthlyPay);
+        installment.setMonthlyPay(Math.round(monthlyPay * 100.0) / 100.0);
         installment.setTotalPay(total);
         installmentRepo.save(installment);
 

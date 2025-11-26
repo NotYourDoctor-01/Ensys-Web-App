@@ -1,66 +1,91 @@
-/* ===== Overall page ===== */
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: #f4f6fc;
     margin: 0;
     padding: 0;
-
+    height: 100vh;
+    background: #f4f6fa;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #3a2d46;
 }
 
-/* ===== Center Card ===== */
-body>div {
-    background: white;
-    padding: 40px 60px;
-    border-radius: 16px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+#paid-box {
+    background: #ffffff;
+    border: 2px solid #b0bedf;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 50px 60px;
     text-align: center;
-    width: 400px;
+    width: 90%;
+    max-width: 400px;
+    animation: fadeIn 0.8s ease-out;
 }
 
-/* ===== Headings ===== */
 h1 {
+    margin: 0 0 15px 0;
+    font-size: 2em;
     color: #162d6f;
-    margin-bottom: 10px;
-    font-size: 36px;
-}
-
-h2 {
-    color: #1a1a1a;
-    margin-top: 5px;
-    margin-bottom: 25px;
+    letter-spacing: 1px;
+    font-weight: 700;
 }
 
 h3 {
     color: #2b4fa5;
-    margin: 5px 0 20px 0;
+    margin: 0 0 10px 0;
 }
 
-/* ===== Buttons ===== */
-button {
+h2 {
+    margin: 0 0 25px 0;
+    font-size: 1.4em;
+    color: #3a2d46;
+}
+
+/* Buttons */
+form {
     margin-top: 10px;
+}
+
+button {
     width: 100%;
-    padding: 12px;
-    font-size: 18px;
-
-    background: #162d6f;
-    color: white;
+    padding: 15px 20px;
+    font-size: 1rem;
+    background-color: #162d6f;
+    color: #ffffff;
     border: none;
-
-    border-radius: 10px;
+    border-radius: 7px;
     cursor: pointer;
-
-    transition: 0.15s ease;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-sizing: border-box;
 }
 
 button:hover {
-    background: #1f3fa0;
-    transform: translateY(-2px);
+    background-color: #0f1f4a;
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
 
-form {
-    margin-top: 10px;
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    #paid-box {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 1.6em;
+    }
 }

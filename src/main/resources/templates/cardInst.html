@@ -15,9 +15,7 @@
             <h3 th:text="'Due this month: Php ' + ${lastInstallment.monthlyPay}"></h3>
         </div>
         <form th:action="@{/submit/installment}" th:object="${lastInstallment}" method="post">
-
             <input type="hidden" th:field="*{id}">
-
             <label>Enter Credit Card Number:</label>
             <input type="text" placeholder="123 4567 8901" required>
 

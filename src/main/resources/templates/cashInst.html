@@ -15,6 +15,7 @@
             <h3 th:text="'Due this month: Php ' + ${installment.monthlyPay}"></h3>
         </div>
         <form th:action="@{/submit/installment}" th:object="${installment}" method="post">
+            <input type="hidden" th:field="*{id}">
             <label>Enter Phone Number:</label>
             <input type="text" placeholder="0912 345 6789" required>
 

@@ -7,10 +7,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import com.ensys.model.CashPayment;
 import com.ensys.model.Installment;
-import com.ensys.model.PaymentType;
 import com.ensys.repository.CashPaymentRepo;
 import com.ensys.repository.InstallmentRepo;
-import com.ensys.repository.PaymentTypeRepo;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -37,6 +35,7 @@ public class PaymentController {
         return "cash";
     }
 
+    // View for paying through card
     @GetMapping("/pay/card")
     public String payCard(@ModelAttribute CashPayment cashPayment, Model model) {
         model.addAttribute("cardPayment", new CashPayment());
@@ -51,7 +50,6 @@ public class PaymentController {
         CashPayment lastCashPayment = cashPaymentRepo.findTopByOrderByIdDesc();
 
         int paid = lastCashPayment.getCashMoney();
-        double totalDue = 4000;
 
         if (paid >= 4000) {
             double change = paid - 4000;

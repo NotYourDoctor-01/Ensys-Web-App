@@ -24,7 +24,7 @@ public class AuthController {
     @Autowired
     private SubjectRepo subjectRepo;
 
-    // Create new Student object and displaying student.html view
+    // Create new Student object and display student sign up HTML view
     @GetMapping("/student")
     public String showStudentForm(Model model) {
         model.addAttribute("student", new Student());
@@ -42,9 +42,9 @@ public class AuthController {
         int year = Integer.parseInt(lastStudent.getYearLevel());
         String semester = lastStudent.getSemester();
 
-        System.out.println("DEBUG COURSE: " + lastStudent.getCourse());
-        System.out.println("DEBUG YEAR: " + lastStudent.getYearLevel());
-        System.out.println("DEBUG SEMESTER: " + lastStudent.getSemester());
+        System.out.println("Course: " + lastStudent.getCourse());
+        System.out.println("Year: " + lastStudent.getYearLevel());
+        System.out.println("Semester: " + lastStudent.getSemester());
 
         List<Subjects> subjects = subjectRepo.findByCourseAndYearAndSemester(lastStudent.getCourse(), year, semester);
 

@@ -46,7 +46,7 @@ public class AdminController {
         model.addAttribute("students", students);
         model.addAttribute("total", students.size());
 
-        // Return adminDashboard.html view
+        // Return adminDashboard HTML view
         return "adminDashboard";
     }
 

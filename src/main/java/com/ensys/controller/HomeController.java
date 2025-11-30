@@ -17,9 +17,4 @@ public class HomeController {
         return "login";
     }
 
-    // Display admin login HTML view
-    @RequestMapping("/admin")
-    public String admin() {
-        return "admin";
-    }
 }

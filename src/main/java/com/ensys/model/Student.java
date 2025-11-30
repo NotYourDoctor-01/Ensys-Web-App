@@ -20,6 +20,7 @@ public class Student {
     private String course;
     private String semester;
     private String yearLevel;
+    private String lrn;
 
     public Long getId() {
         return id;
@@ -53,6 +54,10 @@ public class Student {
         this.yearLevel = yearLevel;
     }
 
+    public void setLrn(String lrn) {
+        this.lrn = lrn;
+    }
+
     public String getName() {
         return name;
     }
@@ -75,5 +80,9 @@ public class Student {
 
     public String getYearLevel() {
         return yearLevel;
+    }
+
+    public String getLrn() {
+        return lrn;
     }
 }

@@ -62,11 +62,14 @@
                     </div>
                     <div>
                         <label>Gender Identity: </label>
-                        <select required>
+                        <select id="selectGender" required>
                             <option>Man</option>
                             <option>Woman</option>
                             <option>LGBTQ+</option>
+                            <option value="Other">Other: </option>
                         </select>
+                        <input placeholder="Please specify: " type="text" id="customGender" name="gender"
+                            style="display:none;">
                     </div>
                     <div>
                         <label>Gender Expression</label>
@@ -127,11 +130,8 @@
                     </div>
                     <div>
                         <label>Do you have a disability?</label>
-                        <div class="checkbox-group" required>
-                            <label><input type="checkbox" name="disability" value="Physical">Physical</label>
-                            <label><input type="checkbox" name="disability" value="Mental">Mental</label>
-                            <label><input type="checkbox" name="disability" value="Intellectual">Intellectual</label>
-                            <label><input type="checkbox" name="disability" value="Sensory">Sensory Impairment</label>
+                        <div class="checkbox-group">
+                            <input type="text" required>
                         </div>
                     </div>
 
@@ -153,8 +153,8 @@
                         <br>
                         <div>
                             <label>Inclusive Dates of Attendance</label><br>
-                            <label>From: </label><input type="text" pattern="[0-9]4" required><br>
-                            <label>To: </label><input type="text" pattern="[0-9]4" required>
+                            <label>From: </label><input type="text" pattern="[0-9]+" placeholder="YYYY" required><br>
+                            <label>To: </label><input type="text" pattern="[0-9]+" placeholder="YYYY" required>
                         </div>
                         <div>
                             <label>Honors Received:</label>
@@ -175,8 +175,8 @@
                         <br>
                         <div>
                             <label>Inclusive Dates of Attendance</label><br>
-                            <label>From: </label><input type="text" pattern="[0-9]4" required><br>
-                            <label>To: </label><input type="text" pattern="[0-9]4" required>
+                            <label>From: </label><input type="text" pattern="[0-9]+" placeholder="YYYY" required><br>
+                            <label>To: </label><input type="text" pattern="[0-9]+" placeholder="YYYY" required>
                         </div>
                         <div>
                             <label>Honors Received:</label>
@@ -197,8 +197,8 @@
                         <br>
                         <div>
                             <label>Inclusive Dates of Attendance</label><br>
-                            <label>From: </label><input type="text" pattern="[0-9]4" required><br>
-                            <label>To: </label><input type="text" pattern="[0-9]4" required>
+                            <label>From: </label><input type="text" pattern="[0-9]+" placeholder="YYYY" required><br>
+                            <label>To: </label><input type="text" pattern="[0-9]+" placeholder="YYYY" required>
                         </div>
                         <div>
                             <label>Degree/Units</label>
@@ -222,7 +222,7 @@
                         </div>
                         <div>
                             <label>Learner's Reference Number</label>
-                            <input type="text" pattern="[0-9]12" required>
+                            <input type="text" th:field="*{lrn}" pattern="[0-9]+" required>
                         </div>
                         <label>General Weighted Average (GWA):</label><br>
                         <div>
@@ -292,8 +292,8 @@
                     <select id="year" th:field="*{yearLevel}" required>
                         <option value="1">1st Year</option>
                         <option value="2">2nd Year</option>
-                        <option value="3">3rd Year</option>
-                        <option value="4">4th Year</option>
+                        <option value="3" id="3rd">3rd Year</option>
+                        <option value="4" id="4th">4th Year</option>
                     </select>
                 </div>
                 <div>
@@ -301,7 +301,7 @@
                     <select id="semester" th:field="*{semester}" required>
                         <option value="1">1st Semester</option>
                         <option value="2">2nd Semester</option>
-                        <option value="Midyear">Midyear</option>
+                        <option value="Midyear" id="midyear">Midyear</option>
                     </select>
                 </div>
                 <div>
@@ -310,6 +310,9 @@
             </form>
         </div>
     </div>
+
+    <script src="/js/showVisibility.js"></script>
+    <script src="/js/customGender.js"></script>
 </body>
 
 </html>

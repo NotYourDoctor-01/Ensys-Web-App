@@ -9,12 +9,21 @@
 </head>
 
 <body>
-    <h1>Admin</h1>
-    <form action="/admin-dashboard" method="get">
-        <input type="password" id="password" name="adminPass" required>
-        <button type="submit" id="send">Confirm</button>
-    </form>
+    <main id="container">
+        <div id="box">
+            <h1>Welcome!</h1>
+            <h3>Enter password to continue</h3>
 
+            <div th:if="${error}" id="popup">
+                <p th:text="${error}"></p>
+            </div>
+
+            <form action="/admin" method="post">
+                <input type="password" id="password" name="password" placeholder="Admin Password" required>
+                <button type="submit" id="send">Confirm</button>
+            </form>
+        </div>
+    </main>
 </body>
 
 </html>

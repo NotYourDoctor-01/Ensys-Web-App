@@ -20,7 +20,7 @@
             <input type="text" placeholder="0912 345 6789" required>
 
             <label>Amount:</label>
-            <input type="number" th:field="*{money}" placeholder="Enter amount" required>
+            <input type="number" th:field="*{money}" pattern="[0-9]11" placeholder="Enter amount" required>
 
             <button type="submit">Pay</button>
         </form>

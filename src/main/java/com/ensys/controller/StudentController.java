@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import java.util.List;
 
 @Controller
-public class AuthController {
+public class StudentController {
 
     @Autowired
     private StudentRepo studentRepo;
@@ -31,8 +31,8 @@ public class AuthController {
         return "student";
     }
 
-    // Controller for saving student credetials to databse and fetching subjects
-    // from database for student
+    // Method for saving student credetials to databse and fetching subjects
+    // from database that match student's information
     @PostMapping("/student/save")
     public String studentCred(@ModelAttribute Student student, Model model) {
         studentRepo.save(student);
@@ -41,10 +41,6 @@ public class AuthController {
 
         int year = Integer.parseInt(lastStudent.getYearLevel());
         String semester = lastStudent.getSemester();
-
-        System.out.println("Course: " + lastStudent.getCourse());
-        System.out.println("Year: " + lastStudent.getYearLevel());
-        System.out.println("Semester: " + lastStudent.getSemester());
 
         List<Subjects> subjects = subjectRepo.findByCourseAndYearAndSemester(lastStudent.getCourse(), year, semester);
 

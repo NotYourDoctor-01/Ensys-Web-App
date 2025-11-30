@@ -18,7 +18,7 @@
             <input type="text" placeholder="1234 5678 90">
 
             <label>Amount:</label>
-            <input type="number" th:field="*{cashMoney}" placeholder="Enter amount" required>
+            <input type="number" th:field="*{cashMoney}" pattern="[0-9]10" placeholder="Enter amount" required>
 
             <button type="submit">Pay</button>
         </form>

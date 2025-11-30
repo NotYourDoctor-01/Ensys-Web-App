@@ -17,10 +17,10 @@
         <form th:action="@{/submit/installment}" th:object="${lastInstallment}" method="post">
             <input type="hidden" th:field="*{id}">
             <label>Enter Credit Card Number:</label>
-            <input type="text" placeholder="123 4567 8901" required>
+            <input type="text" placeholder="123 4567 890" required>
 
             <label>Amount:</label>
-            <input type="number" th:field="*{money}" placeholder="Enter amount" required>
+            <input type="number" th:field="*{money}" pattern="[0-9]10" placeholder="Enter amount" required>
 
             <button type="submit">Pay</button>
         </form>

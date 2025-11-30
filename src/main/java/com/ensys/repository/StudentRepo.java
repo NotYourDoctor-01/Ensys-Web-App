@@ -10,6 +10,12 @@ public interface StudentRepo extends JpaRepository<Student, Long> {
 
     List<Student> findByYearLevelAndCourseAndSemester(String yearLevel, String course, String semester);
 
+    List<Student> findByYearLevelAndCourse(String yearLevel, String course);
+
+    List<Student> findByCourseAndSemester(String course, String semester);
+
+    List<Student> findByYearLevelAndSemester(String yearLevel, String semester);
+
     List<Student> findByCourse(String course);
 
     List<Student> findBySemester(String semester);

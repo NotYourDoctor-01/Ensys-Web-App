@@ -15,10 +15,10 @@
         </div>
         <form th:action="@{/submit-payment}" th:object="${cashPayment}" method="post">
             <label>Enter Phone Number:</label>
-            <input type="text" placeholder="0912 345 6789" required>
+            <input type="text" placeholder="0912 345 6789">
 
             <label>Amount:</label>
-            <input type="number" th:field="*{cashMoney}" placeholder="Enter amount" required>
+            <input type="number" th:field="*{cashMoney}" pattern="[0-9]11" placeholder="Enter amount" required>
 
             <button type="submit">Pay</button>
         </form>
